@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Culinary Times - Classic newspaper style recipes, step-by-step cooking guides, and kitchen tips.">
+    <title>THE CULINARY TIMES | Recipes, Cooking & Kitchen Guides</title>
+
+    <!-- Google AdSense Verification Script (Paste your ca-pub script inside head when ready) -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .directory-pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+        .page-nav-btn {
+            background: var(--bg-warm, #f4efe6);
+            color: var(--ink-primary, #111111);
+            border: 1px solid var(--border-ink, #111111);
+            padding: 8px 16px;
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .page-nav-btn:hover:not(:disabled),
+        .page-nav-btn.active-page {
+            background: var(--ink-primary, #111111);
+            color: #ffffff;
+        }
+        .page-nav-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+        .page-indicator {
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 0 6px;
+        }
+        .plant-cards-grid.category-four-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+        @media (max-width: 960px) {
+            .plant-cards-grid.category-four-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        @media (max-width: 560px) {
+            .plant-cards-grid.category-four-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Masthead -->
+    <header>
+        <div class="top-meta">
+            <span id="current-date">SATURDAY, DECEMBER 5, 2026</span>
+            <span>VOL. CXIV • CULINARY EDITION</span>
+            <span>RECIPES & HOME COOKING</span>
+        </div>
+        <h1 class="masthead-title" onclick="showHomePage()">THE CULINARY TIMES</h1>
+        <p class="masthead-subtitle">"Everyday Recipes, Step-by-Step Cooking Guides, and Kitchen Notes"</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav id="category-nav">
+        <button class="active" onclick="filterCategory('all', this)">Front Page</button>
+        <button onclick="filterCategory('breakfast', this)">Breakfast</button>
+        <button onclick="filterCategory('mains', this)">Main Dishes</button>
+        <button onclick="filterCategory('desserts', this)">Desserts</button>
+        <button onclick="filterCategory('drinks', this)">Drinks</button>
+        <button type="button" onclick="openCommentPopup(currentActiveRecipeId)">Leave Comment</button>
+        <button onclick="openInfoPage('about')">About Us</button>
+        <button onclick="openInfoPage('contact')">Contact</button>
+    </nav>
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: FRONT PAGE                         -->
+    <!-- ========================================== -->
+    <div id="home-view">
+        <main class="newspaper-grid" id="front-editorial-grid">
+            <!-- Column 1: Lead Recipe -->
+            <section class="col-divider lead-article" data-category="mains">
+                <span class="category-tag">FEATURED RECIPE • MAIN DISHES</span>
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=80" alt="Herb Roasted Chicken Bowl">
+                <h2>Classic Herb-Roasted Chicken & Grains for Weeknight Dinners</h2>
+                <div class="article-meta">By The Culinary Times Kitchen | Easy Step-by-Step Guide</div>
+                <p class="lead-excerpt">
+                    A balanced, flavorful bowl combining tender seasoned chicken, warm grains, and crisp fresh vegetables. Follow our simple 5-part recipe format to prepare it cleanly at home.
+                </p>
+                <button class="read-more-btn" onclick="openFullPage('herb-chicken-bowl')">Read Full Recipe →</button>
+            </section>
+
+            <!-- Column 2: Secondary Recipes -->
+            <section class="col-divider">
+                <article class="story-card" data-category="breakfast">
+                    <span class="category-tag">BREAKFAST</span>
+                    <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=700&q=80" alt="Spiced Egg Toast">
+                    <h3>Crispy Sourdough Toast with Spiced Egg & Greens</h3>
+                    <div class="article-meta">Ready in 15 Minutes</div>
+                    <p>A quick, filling morning meal with toasted bread, creamy eggs, and fresh herbs.</p>
+                    <button class="read-more-btn" onclick="openFullPage('avocado-egg-toast')">Read Full Recipe →</button>
+                </article>
+
+                <article class="story-card" data-category="desserts">
+                    <span class="category-tag">DESSERTS</span>
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=700&q=80" alt="Baked Fruit Tart">
+                    <h3>Golden Cinnamon Apple & Berry Tart</h3>
+                    <div class="article-meta">Weekend Baking Classic</div>
+                    <p>Warm spiced fruit baked on a crisp pastry crust that pairs well with tea or coffee.</p>
+                    <button class="read-more-btn" onclick="openFullPage('cinnamon-fruit-tart')">Read Full Recipe →</button>
+                </article>
+            </section>
+
+            <!-- Column 3: Checklist + Quick Kitchen Picks -->
+            <aside>
+                <div class="sidebar-box">
+                    <h3>5-Part Recipe Checklist</h3>
+                    <div class="brief-item">
+                        <h4>1. Dish Overview</h4>
+                        <p>Taste profile, serving idea, and when to serve it.</p>
+                    </div>
+                    <div class="brief-item">
+                        <h4>2. Key Ingredients</h4>
+                        <p>Main items, spices, and simple pantry swaps.</p>
+                    </div>
+                    <div class="brief-item">
+                        <h4>3. Prep & Cooking Steps</h4>
+                        <p>Clear order from prep to final cooking.</p>
+                    </div>
+                    <div class="brief-item">
+                        <h4>4. Serving & Storage</h4>
+                        <p>How to serve warm and store leftovers safely.</p>
+                    </div>
+                    <div class="brief-item">
+                        <h4>5. Kitchen Tips & Fixes</h4>
+                        <p>Avoid burning, dryness, or over-seasoning.</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-box">
+                    <h3>Quick Kitchen Picks</h3>
+                    <div class="brief-item">
+                        <h4>Morning Fuel</h4>
+                        <p>Classic Golden Pancakes — soft, warm, and quick on a weekend morning.</p>
+                        <button class="read-more-btn" onclick="openFullPage('golden-pancakes')">Open Recipe →</button>
+                    </div>
+                    <div class="brief-item">
+                        <h4>Cool Refreshment</h4>
+                        <p>Citrus Lime & Mint Cooler — crisp chilled sip for warm afternoons.</p>
+                        <button class="read-more-btn" onclick="openFullPage('citrus-mint-cooler')">Open Recipe →</button>
+                    </div>
+                    <div class="brief-item">
+                        <h4>Pantry Staple</h4>
+                        <p>Keep garlic, olive oil, salt, black pepper, and dried herbs ready for fast meals.</p>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Recipe Directory (32 Cards: 8 Breakfast, 8 Main Dishes, 8 Desserts, 8 Drinks) -->
+        <section class="encyclopedia-section">
+            <div class="section-header">
+                <h2 id="directory-heading">Recipe Directory</h2>
+                <span id="directory-subtext">PAGE 1 OF 3 • CLICK ANY DISH FOR FULL RECIPE</span>
+            </div>
+
+            <div class="plant-cards-grid" id="recipe-directory-grid">
+                <!-- BREAKFAST (8) -->
+                <div class="plant-card" data-category="breakfast">
+                    <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80" alt="Spiced Egg Toast">
+                    <span class="category-tag">BREAKFAST</span>
+                    <h3>Crispy Sourdough Toast & Egg</h3>
+                    <span class="scientific-name">Prep: 5 mins • Cook: 10 mins</span>
+                    <p>Toasted bread topped with cooked eggs, herbs, and a hint of spice.</p>
+                    <button class="read-more-btn" onclick="openFullPage('avocado-egg-toast')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="breakfast">
+                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=600&q=80" alt="Fluffy Pancakes">
+                    <span class="category-tag">BREAKFAST</span>
+                    <h3>Classic Golden Pancakes</h3>
+                    <span class="scientific-name">Prep: 10 mins • Cook: 12 mins</span>
+                    <p>Soft, golden pancakes with a light vanilla aroma for morning meals.</p>
+                    <button class="read-more-btn" onclick="openFullPage('golden-pancakes')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="breakfast">
+                    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=600&q=80" alt="Warm Cinnamon Oat Bowl">
+                    <span class="category-tag">BREAKFAST</span>
+                    <h3>Warm Cinnamon Oat & Berry Bowl</h3>
+                    <span class="scientific-name">Prep: 5 mins • Cook: 8 mins</span>
+                    <p>Creamy stovetop oats topped with fruit and warm cinnamon.</p>
+                    <button class="read-more-btn" onclick="openFullPage('cinnamon-oat-bowl')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="breakfast">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" alt="Savory Herb Omelette">
+                    <span class="category-tag">BREAKFAST</span>
+                    <h3>Herb & Vegetable Skillet Omelette</h3>
+                    <span class="scientific-name">Prep: 6 mins • Cook: 8 mins</span>
+                    <p>Folded tender omelette with diced peppers, onions, and fresh herbs.</p>
+                    <button class="read-more-btn" onclick="openFullPage('herb-skillet-omelette')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="breakfast">
+                    <img src="https://images.unsplash.com/photo-1518013431117-eb1465fa5752?auto=format&fit=crop&w=600&q=80" alt="Crispy Garlic Herb Potato Hash">
+                    <span class="category-tag">BREAKFAST</span>
+                    <h3>Crispy Garlic & Herb Potato Hash</h3>
+                    <span class="scientific-name">Prep: 10 mins • Cook: 18 mins</span>
+                    <p>Golden pan-fried diced potatoes seasoned with garlic and herbs.</p>
+                    <button class="read-more-btn" onclick="openFullPage('crispy-potato-hash')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="breakfast">
+                    <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=600&q=80" alt="Cinnamon French Toast">
+                    <span class="category-tag">BREAKFAST</span>
+                    <h3>Cinnamon Vanilla French Toast</h3>
+                    <span class="scientific-name">Prep: 7 mins • Cook: 10 mins</span>
+                    <p>Custard-dipped bread slices pan-seared golden with warm cinnamon.</p>
+                    <button class="read-more-btn" onclick="openFullPage('cinnamon-french-toast')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="breakfast">
+                    <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=600&q=80" alt="Banana Oat Breakfast Waffles">
+                    <span class="category-tag">BREAKFAST</span>
+                    <h3>Banana & Oat Breakfast Waffles</h3>
+                    <span class="scientific-name">Prep: 10 mins • Cook: 14 mins</span>
+                    <p>Crisp-edged waffles made with ripe banana, oats, and warm spice.</p>
+                    <button class="read-more-btn" onclick="openFullPage('banana-oat-waffles')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="breakfast">
+                    <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=600&q=80" alt="Scrambled Eggs with Herbs">
+                    <span class="category-tag">BREAKFAST</span>
+                    <h3>Soft Scrambled Eggs & Chives</h3>
+                    <span class="scientific-name">Prep: 5 mins • Cook: 7 mins</span>
+                    <p>Gentle creamy scrambled eggs folded with butter and fresh chives.</p>
+                    <button class="read-more-btn" onclick="openFullPage('soft-scrambled-eggs')">View Full Recipe →</button>
+                </div>
+
+                <!-- MAIN DISHES (8) -->
+                <div class="plant-card" data-category="mains">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80" alt="Herb Roasted Chicken Bowl">
+                    <span class="category-tag">MAIN DISHES</span>
+                    <h3>Herb-Roasted Chicken Bowl</h3>
+                    <span class="scientific-name">Prep: 15 mins • Cook: 25 mins</span>
+                    <p>Seasoned chicken served over warm grains with crisp fresh greens.</p>
+                    <button class="read-more-btn" onclick="openFullPage('herb-chicken-bowl')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="mains">
+                    <img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8?auto=format&fit=crop&w=600&q=80" alt="Garlic Pasta">
+                    <span class="category-tag">MAIN DISHES</span>
+                    <h3>Garlic Butter Herb Pasta</h3>
+                    <span class="scientific-name">Prep: 10 mins • Cook: 15 mins</span>
+                    <p>Silky garlic and olive oil pasta tossed with fresh herbs and pepper.</p>
+                    <button class="read-more-btn" onclick="openFullPage('garlic-herb-pasta')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="mains">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80" alt="Roasted Vegetable Grain Bowl">
+                    <span class="category-tag">MAIN DISHES</span>
+                    <h3>Roasted Vegetable & Grain Bowl</h3>
+                    <span class="scientific-name">Prep: 12 mins • Cook: 25 mins</span>
+                    <p>Oven-roasted seasonal vegetables over grains with lemon dressing.</p>
+                    <button class="read-more-btn" onclick="openFullPage('roasted-veggie-bowl')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="mains">
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=80" alt="Spiced Lentil Stew">
+                    <span class="category-tag">MAIN DISHES</span>
+                    <h3>Spiced Lentil & Tomato Skillet</h3>
+                    <span class="scientific-name">Prep: 10 mins • Cook: 25 mins</span>
+                    <p>Hearty simmered lentils with tomatoes, garlic, and warm spices.</p>
+                    <button class="read-more-btn" onclick="openFullPage('spiced-lentil-skillet')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="mains">
+                    <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&q=80" alt="Creamy Lemon Herb Chicken Skillet">
+                    <span class="category-tag">MAIN DISHES</span>
+                    <h3>Creamy Lemon & Herb Chicken Skillet</h3>
+                    <span class="scientific-name">Prep: 12 mins • Cook: 22 mins</span>
+                    <p>Tender chicken simmered in a bright lemon, garlic, and herb sauce.</p>
+                    <button class="read-more-btn" onclick="openFullPage('lemon-herb-chicken-skillet')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="mains">
+                    <img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c6?auto=format&fit=crop&w=600&q=80" alt="Oven Baked Garlic Herb Chicken">
+                    <span class="category-tag">MAIN DISHES</span>
+                    <h3>Oven-Baked Garlic & Rosemary Chicken</h3>
+                    <span class="scientific-name">Prep: 10 mins • Bake: 30 mins</span>
+                    <p>Juicy oven-roasted chicken pieces seasoned with garlic and rosemary.</p>
+                    <button class="read-more-btn" onclick="openFullPage('garlic-rosemary-chicken')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="mains">
+                    <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&q=80" alt="Vegetable Fried Rice">
+                    <span class="category-tag">MAIN DISHES</span>
+                    <h3>Savory Garden Vegetable Fried Rice</h3>
+                    <span class="scientific-name">Prep: 10 mins • Cook: 12 mins</span>
+                    <p>Quick wok-tossed rice with mixed vegetables, egg, and mild seasoning.</p>
+                    <button class="read-more-btn" onclick="openFullPage('garden-vegetable-fried-rice')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="mains">
+                    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80" alt="Mediterranean Chickpea Salad Bowl">
+                    <span class="category-tag">MAIN DISHES</span>
+                    <h3>Herb Chickpea & Greens Dinner Bowl</h3>
+                    <span class="scientific-name">Prep: 10 mins • Cook: 5 mins</span>
+                    <p>Hearty chickpeas, crisp greens, cucumber, and lemon herb dressing.</p>
+                    <button class="read-more-btn" onclick="openFullPage('herb-chickpea-bowl')">View Full Recipe →</button>
+                </div>
+
+                <!-- DESSERTS (8) -->
+                <div class="plant-card" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80" alt="Fruit Tart">
+                    <span class="category-tag">DESSERTS</span>
+                    <h3>Cinnamon Apple & Berry Tart</h3>
+                    <span class="scientific-name">Prep: 20 mins • Bake: 35 mins</span>
+                    <p>Crisp pastry filled with lightly spiced fruit and natural sweetness.</p>
+                    <button class="read-more-btn" onclick="openFullPage('cinnamon-fruit-tart')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" alt="Rich Cocoa Loaf Cake">
+                    <span class="category-tag">DESSERTS</span>
+                    <h3>Rich Cocoa Loaf Cake</h3>
+                    <span class="scientific-name">Prep: 15 mins • Bake: 35 mins</span>
+                    <p>Moist, tender cocoa loaf cake suited for afternoon tea or dessert.</p>
+                    <button class="read-more-btn" onclick="openFullPage('cocoa-loaf-cake')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80" alt="Honey Fruit Yogurt Parfait">
+                    <span class="category-tag">DESSERTS</span>
+                    <h3>Honey Fruit & Crunch Parfait</h3>
+                    <span class="scientific-name">Prep: 10 mins • Chill: 15 mins</span>
+                    <p>Layered creamy base, sweet fruit, and crisp toppings in a glass.</p>
+                    <button class="read-more-btn" onclick="openFullPage('honey-fruit-parfait')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=80" alt="Vanilla Fruit Sundae">
+                    <span class="category-tag">DESSERTS</span>
+                    <h3>Vanilla Cream & Berry Cup</h3>
+                    <span class="scientific-name">Prep: 8 mins • Chill: 10 mins</span>
+                    <p>Chilled vanilla cream topped with ripe berries and a light crunch.</p>
+                    <button class="read-more-btn" onclick="openFullPage('vanilla-berry-cup')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=600&q=80" alt="Spiced Baked Apple Oat Crumble">
+                    <span class="category-tag">DESSERTS</span>
+                    <h3>Spiced Baked Apple & Oat Crumble</h3>
+                    <span class="scientific-name">Prep: 15 mins • Bake: 30 mins</span>
+                    <p>Warm cinnamon apples baked under a crisp golden oat topping.</p>
+                    <button class="read-more-btn" onclick="openFullPage('baked-apple-oat-crumble')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80" alt="Classic Chocolate Fudge Squares">
+                    <span class="category-tag">DESSERTS</span>
+                    <h3>Classic Cocoa Fudge Squares</h3>
+                    <span class="scientific-name">Prep: 12 mins • Bake: 25 mins</span>
+                    <p>Rich, fudgy cocoa squares baked in a shallow pan for easy slicing.</p>
+                    <button class="read-more-btn" onclick="openFullPage('classic-cocoa-fudge')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?auto=format&fit=crop&w=600&q=80" alt="Lemon Berry Tartlet">
+                    <span class="category-tag">DESSERTS</span>
+                    <h3>Bright Lemon & Berry Tartlets</h3>
+                    <span class="scientific-name">Prep: 15 mins • Chill: 20 mins</span>
+                    <p>Crisp pastry cups filled with tangy lemon cream and fresh berries.</p>
+                    <button class="read-more-btn" onclick="openFullPage('lemon-berry-tartlets')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=600&q=80" alt="Warm Banana Cinnamon Bread">
+                    <span class="category-tag">DESSERTS</span>
+                    <h3>Warm Banana & Cinnamon Loaf</h3>
+                    <span class="scientific-name">Prep: 15 mins • Bake: 40 mins</span>
+                    <p>Moist ripe banana loaf spiced with cinnamon for tea or dessert.</p>
+                    <button class="read-more-btn" onclick="openFullPage('banana-cinnamon-loaf')">View Full Recipe →</button>
+                </div>
+
+                <!-- DRINKS (8) -->
+                <div class="plant-card" data-category="drinks">
+                    <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" alt="Citrus Mint Cooler">
+                    <span class="category-tag">DRINKS</span>
+                    <h3>Citrus Lime & Mint Cooler</h3>
+                    <span class="scientific-name">Prep: 5 mins • Chill: 10 mins</span>
+                    <p>Refreshing citrus and mint drink ideal for warm afternoons.</p>
+                    <button class="read-more-btn" onclick="openFullPage('citrus-mint-cooler')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="drinks">
+                    <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80" alt="Spiced Ginger Citrus Tea">
+                    <span class="category-tag">DRINKS</span>
+                    <h3>Warm Ginger & Citrus Infusion</h3>
+                    <span class="scientific-name">Prep: 5 mins • Steep: 8 mins</span>
+                    <p>Soothing warm drink made with fresh ginger root and citrus.</p>
+                    <button class="read-more-btn" onclick="openFullPage('ginger-citrus-tea')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="drinks">
+                    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" alt="Chilled Iced Coffee">
+                    <span class="category-tag">DRINKS</span>
+                    <h3>Smooth Chilled Iced Coffee</h3>
+                    <span class="scientific-name">Prep: 5 mins • Chill: 10 mins</span>
+                    <p>Cold coffee poured over ice with milk or a splash of vanilla.</p>
+                    <button class="read-more-btn" onclick="openFullPage('chilled-iced-coffee')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="drinks">
+                    <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=80" alt="Fresh Pineapple Ginger Spritzer">
+                    <span class="category-tag">DRINKS</span>
+                    <h3>Fresh Pineapple & Ginger Spritzer</h3>
+                    <span class="scientific-name">Prep: 6 mins • Chill: 10 mins</span>
+                    <p>Sparkling pineapple drink with a lively hint of fresh ginger.</p>
+                    <button class="read-more-btn" onclick="openFullPage('pineapple-ginger-spritzer')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="drinks">
+                    <img src="https://images.unsplash.com/photo-1571934811356-5cc061b6821f?auto=format&fit=crop&w=600&q=80" alt="Spiced Cinnamon Chai Latte">
+                    <span class="category-tag">DRINKS</span>
+                    <h3>Spiced Cinnamon Chai Latte</h3>
+                    <span class="scientific-name">Prep: 5 mins • Steep: 8 mins</span>
+                    <p>Aromatic spiced tea blended with warm milk and cinnamon.</p>
+                    <button class="read-more-btn" onclick="openFullPage('spiced-chai-latte')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="drinks">
+                    <img src="https://images.unsplash.com/photo-1499638673689-79a0b5115d87?auto=format&fit=crop&w=600&q=80" alt="Chilled Berry Mint Iced Tea">
+                    <span class="category-tag">DRINKS</span>
+                    <h3>Chilled Berry & Mint Iced Tea</h3>
+                    <span class="scientific-name">Prep: 8 mins • Chill: 15 mins</span>
+                    <p>Crisp iced tea infused with sweet berries and cool mint leaves.</p>
+                    <button class="read-more-btn" onclick="openFullPage('berry-mint-iced-tea')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="drinks">
+                    <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" alt="Cucumber Mint Refresh">
+                    <span class="category-tag">DRINKS</span>
+                    <h3>Cool Cucumber & Lemon Fizz</h3>
+                    <span class="scientific-name">Prep: 5 mins • Chill: 10 mins</span>
+                    <p>Crisp cucumber slices, fresh lemon juice, and cold sparkling water.</p>
+                    <button class="read-more-btn" onclick="openFullPage('cucumber-lemon-fizz')">View Full Recipe →</button>
+                </div>
+
+                <div class="plant-card" data-category="drinks">
+                    <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80" alt="Honey Lemon Herbal Tea">
+                    <span class="category-tag">DRINKS</span>
+                    <h3>Honey & Lemon Evening Tea</h3>
+                    <span class="scientific-name">Prep: 4 mins • Steep: 6 mins</span>
+                    <p>Gentle warm herbal tea with fresh lemon juice and blossom honey.</p>
+                    <button class="read-more-btn" onclick="openFullPage('honey-lemon-tea')">View Full Recipe →</button>
+                </div>
+            </div>
+
+            <!-- Directory Pagination Controls -->
+            <div class="directory-pagination" id="directory-pagination">
+                <button type="button" class="page-nav-btn" id="prev-directory-page-btn" onclick="changeDirectoryPage(1)">← Previous</button>
+                <button type="button" class="page-nav-btn active-page" id="page-1-btn" onclick="changeDirectoryPage(1)">Page 1</button>
+                <button type="button" class="page-nav-btn" id="page-2-btn" onclick="changeDirectoryPage(2)">Page 2</button>
+                <button type="button" class="page-nav-btn" id="page-3-btn" onclick="changeDirectoryPage(3)">Page 3</button>
+                <button type="button" class="page-nav-btn" id="next-directory-page-btn" onclick="changeDirectoryPage(2)">Next →</button>
+                <span class="page-indicator" id="directory-page-status">Page 1 of 3</span>
+            </div>
+        </section>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: FULL RECIPE PAGE                   -->
+    <!-- ========================================== -->
+    <div id="article-page-view" class="full-page-container" style="display: none;">
+        <div class="back-bar">
+            <button type="button" class="back-btn" onclick="showHomePage()">← Back to Front Page</button>
+            <span id="detail-category" class="category-tag">CATEGORY</span>
+        </div>
+
+        <article class="full-article-layout">
+            <header class="article-header">
+                <h1 id="detail-title">Recipe Title</h1>
+                <p id="detail-scientific" class="scientific-subtitle">Prep & Cook Time</p>
+                <div id="detail-meta" class="article-meta">Author & Notes</div>
+            </header>
+
+            <figure class="featured-figure">
+                <img id="detail-image" src="" alt="Recipe Image">
+                <figcaption id="detail-caption">Dish photograph caption.</figcaption>
+            </figure>
+
+            <div class="botanical-specs-grid">
+                <div class="spec-box">
+                    <span class="spec-label">PREP TIME</span>
+                    <strong id="spec-prep">10 Mins</strong>
+                </div>
+                <div class="spec-box">
+                    <span class="spec-label">COOK TIME</span>
+                    <strong id="spec-cook">20 Mins</strong>
+                </div>
+                <div class="spec-box">
+                    <span class="spec-label">SERVINGS</span>
+                    <strong id="spec-servings">2–4 Servings</strong>
+                </div>
+                <div class="spec-box">
+                    <span class="spec-label">DIFFICULTY</span>
+                    <strong id="spec-level">Easy</strong>
+                </div>
+            </div>
+
+            <div id="detail-body" class="article-body-text"></div>
+
+            <div class="bottom-nav">
+                <button type="button" class="back-btn" onclick="showHomePage()">← Back to Front Page</button>
+                <button type="button" class="accent-btn" onclick="openCommentPopup(currentActiveRecipeId)">Leave a Comment</button>
+            </div>
+        </article>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VIEW 3: INFO PAGES                         -->
+    <!-- ========================================== -->
+    <div id="info-page-view" class="full-page-container" style="display: none;">
+        <div class="back-bar">
+            <button type="button" class="back-btn" onclick="showHomePage()">← Back to Front Page</button>
+            <span class="category-tag">SITE INFORMATION</span>
+        </div>
+        <div id="info-page-content" class="article-body-text"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>THE CULINARY TIMES</strong> — Practical Recipes, Cooking Notes & Kitchen Guides</p>
+        <div class="footer-links">
+            <button type="button" onclick="openInfoPage('about')">About Us</button>
+            <button type="button" onclick="openInfoPage('privacy')">Privacy Policy</button>
+            <button type="button" onclick="openInfoPage('terms')">Terms of Use</button>
+            <button type="button" onclick="openInfoPage('contact')">Contact Us</button>
+        </div>
+        <p class="copyright">© <span id="footer-year">2026</span> The Culinary Times. All rights reserved.</p>
+    </footer>
+</div>
+
+<!-- ========================================== -->
+<!-- PRIVATE CUSTOMER COMMENT POPUP (WITH ×)    -->
+<!-- ========================================== -->
+<div id="comment-popup-overlay" class="popup-backdrop" style="display: none;">
+    <div class="popup-box">
+        <button type="button" id="close-comment-popup-btn" class="popup-close-x" aria-label="Close comment box">×</button>
+        <h2 class="popup-title">Leave a Comment</h2>
+        <p class="popup-subtitle">Your message is sent privately to the site owner.</p>
+
+        <form id="popup-comment-form">
+            <div class="form-group">
+                <label for="popup-comment-recipe">Recipe</label>
+                <select id="popup-comment-recipe" class="form-control"></select>
+            </div>
+
+            <div class="form-group">
+                <label for="popup-comment-name">Your Name *</label>
+                <input id="popup-comment-name" type="text" class="form-control" required placeholder="Enter your name">
+            </div>
+
+            <div class="form-group">
+                <label for="popup-comment-email">Email Address *</label>
+                <input id="popup-comment-email" type="email" class="form-control" required placeholder="Enter your email (name@example.com)">
+            </div>
+
+            <div class="form-group">
+                <label for="popup-comment-text">Your Comment *</label>
+                <textarea id="popup-comment-text" rows="4" class="form-control" required placeholder="Type your comment here..."></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="submit-btn">Send Private Comment</button>
+                <span id="popup-comment-status" class="status-text"></span>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- PHOTO LIGHTBOX POPUP (WITH ×)              -->
+<!-- ========================================== -->
+<div id="photo-lightbox-overlay" class="lightbox-overlay" style="display: none;">
+    <button type="button" id="lightbox-close-btn" class="lightbox-close" aria-label="Close enlarged photo">×</button>
+    <img id="lightbox-enlarged-img" class="lightbox-img" src="" alt="Enlarged recipe photo">
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
