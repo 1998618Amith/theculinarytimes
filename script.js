@@ -7,6 +7,7 @@ const FALLBACK_RECIPE_IMAGE = 'https://images.unsplash.com/photo-1546069901-ba95
 
 let currentDirectoryPage = 1;
 let currentActiveCategory = 'all';
+let currentActiveRecipeId = 'herb-chicken-bowl';
 
 function updateNewspaperDate() {
     const dateElement = document.getElementById('current-date');
@@ -889,7 +890,7 @@ const recipeDatabase = {
 const infoPages = {
     about: `
         <h2>About The Culinary Times</h2>
-        <p><strong>The Culinary Times</strong> is an independent digital food publication dedicated to practical home cooking, step-by-step kitchen guides, and reliable everyday recipes presented in a classic editorial format.</p>
+        <p><strong>The Culinary Times</strong> (<code>theculinarytimes.online</code>) is an independent digital food publication dedicated to practical home cooking, step-by-step kitchen guides, and reliable everyday recipes presented in a classic editorial format.</p>
         <h3>Our Editorial Approach</h3>
         <p>Every recipe featured on our site is structured around our 5-Part Kitchen Framework—covering dish overview, accessible pantry ingredients, clear step-by-step cooking methods, safe storage practices, and practical troubleshooting tips. Our goal is to help home cooks of every skill level prepare balanced meals with confidence.</p>
         <h3>Contact Our Kitchen Desk</h3>
@@ -898,11 +899,11 @@ const infoPages = {
     privacy: `
         <h2>Privacy Policy</h2>
         <p><em>Last Updated: December 2026</em></p>
-        <p>At <strong>The Culinary Times</strong>, accessible from our main domain, the privacy of our visitors is a top priority. This Privacy Policy document outlines the types of information collected and recorded by The Culinary Times and how we use it.</p>
+        <p>At <strong>The Culinary Times</strong> (<code>theculinarytimes.online</code>), the privacy of our visitors is a top priority. This Privacy Policy document outlines the types of information collected and recorded by The Culinary Times and how we use it.</p>
         <h3>Information You Voluntarily Provide</h3>
         <p>When you submit a private comment or recipe feedback through our comment form, we collect the name, email address, and message you enter solely for the purpose of reviewing your feedback and responding to your inquiry. We do not sell or rent your personal contact information to third parties.</p>
         <h3>Log Files, Cookies, and Advertising Partners</h3>
-        <p>Like most standard websites, The Culinary Times follows standard procedures using log files and browser storage to remember basic site preferences. Third-party vendors, including <strong>Google</strong>, may use cookies (such as the DoubleClick cookie) to serve advertisements based on a user's prior visits to this website or other websites on the internet.</p>
+        <p>Like most standard websites, The Culinary Times follows standard procedures using log files and browser storage to remember basic site preferences. Third-party vendors, including <strong>Google</strong>, may use cookies (such as the DoubleClick cookie and Google AdSense advertising cookies) to serve advertisements based on a user's prior visits to <code>theculinarytimes.online</code> or other websites on the internet.</p>
         <p>Users may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>. You can also choose to disable cookies through your individual browser options.</p>
         <h3>Consent</h3>
         <p>By using our website, you hereby consent to our Privacy Policy and agree to its terms.</p>
@@ -910,7 +911,7 @@ const infoPages = {
     terms: `
         <h2>Terms of Use</h2>
         <p><em>Last Updated: December 2026</em></p>
-        <p>Welcome to <strong>The Culinary Times</strong>. By accessing and browsing this website, you agree to comply with and be bound by the following terms and conditions of use.</p>
+        <p>Welcome to <strong>The Culinary Times</strong> (<code>theculinarytimes.online</code>). By accessing and browsing this website, you agree to comply with and be bound by the following terms and conditions of use.</p>
         <h3>1. Intellectual Property & Content Usage</h3>
         <p>All original recipe instructions, editorial articles, layout structure, and kitchen notes published on The Culinary Times are intended for personal, non-commercial home cooking and educational use. Republishing full articles or scraping site content without prior written permission is prohibited.</p>
         <h3>2. Culinary & Nutritional Disclaimer</h3>
@@ -920,7 +921,7 @@ const infoPages = {
     `,
     contact: `
         <h2>Contact Us</h2>
-        <p>Have a question about one of our recipes, need a substitution tip, or want to report a technical issue on <strong>The Culinary Times</strong>? We would love to hear from you.</p>
+        <p>Have a question about one of our recipes, need a substitution tip, or want to report a technical issue on <strong>The Culinary Times</strong> (<code>theculinarytimes.online</code>)? We would love to hear from you.</p>
         <h3>How to Reach Us</h3>
         <ul>
             <li><strong>Direct Editorial Email:</strong> rishadamith27@gmail.com</li>
@@ -937,8 +938,6 @@ const categoryLabels = {
     desserts: { heading: 'Dessert Recipes', subtext: 'BAKED SWEETS & TEA-TIME TREATS' },
     drinks: { heading: 'Drinks & Infusions', subtext: 'CHILLED COOLERS & WARM DRINKS' }
 };
-
-let currentActiveRecipeId = 'herb-chicken-bowl';
 
 function updateDirectoryDisplay() {
     const gridEl = document.getElementById('recipe-directory-grid');
