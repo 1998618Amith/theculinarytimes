@@ -13,7 +13,7 @@
     --accent-culinary: #7c2d12;
 }
 
-* {
+*, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -246,7 +246,7 @@ nav button.active {
 }
 
 /* =========================================
-   6. RECIPE DIRECTORY SECTION
+   6. RECIPE DIRECTORY SECTION & PAGINATION
    ========================================= */
 .encyclopedia-section {
     border-top: 2px solid var(--border-ink);
@@ -279,6 +279,12 @@ nav button.active {
     gap: 20px;
 }
 
+.plant-cards-grid.category-four-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
 .plant-card {
     background-color: var(--bg-card);
     border: 1px solid var(--border-subtle);
@@ -294,6 +300,44 @@ nav button.active {
     font-style: italic;
     color: var(--ink-muted);
     margin-bottom: 8px;
+}
+
+.directory-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+
+.page-nav-btn {
+    background: var(--bg-warm);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-ink);
+    padding: 8px 16px;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.page-nav-btn:hover:not(:disabled),
+.page-nav-btn.active-page {
+    background: var(--ink-primary);
+    color: #ffffff;
+}
+
+.page-nav-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.page-indicator {
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0 6px;
 }
 
 /* =========================================
@@ -393,9 +437,14 @@ nav button.active {
     margin-bottom: 8px;
 }
 
-.article-body-text p {
+.article-body-text p,
+.article-body-text ul {
     margin-bottom: 12px;
     color: var(--ink-secondary);
+}
+
+.article-body-text ul {
+    padding-left: 22px;
 }
 
 .bottom-nav {
@@ -594,6 +643,12 @@ footer {
     color: var(--ink-muted);
 }
 
+@media (max-width: 960px) {
+    .plant-cards-grid.category-four-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
 @media (max-width: 900px) {
     .newspaper-grid {
         grid-template-columns: 1fr;
@@ -604,5 +659,11 @@ footer {
         padding-right: 0;
         border-bottom: 1px solid var(--border-subtle);
         padding-bottom: 20px;
+    }
+}
+
+@media (max-width: 560px) {
+    .plant-cards-grid.category-four-grid {
+        grid-template-columns: 1fr;
     }
 }
